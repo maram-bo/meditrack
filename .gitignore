@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.log
+.DS_Store
+
+# Rapports des scans de sécurité locaux
+
+# Secrets locaux (jamais commités)
+monitoring/secrets/
+
+# Secrets locaux (jamais commités)
+monitoring/secrets/

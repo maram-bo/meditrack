@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+.git
+.gitignore
+docs
+*.md
+docker-compose.yml
+.env.example
+# Fichiers CI/CD et sécurité (inutiles dans l'image)
+.github
+.gitlab-ci.yml
+.gitleaks.toml
+.semgrep
+scripts
+reports
