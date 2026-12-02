@@ -141,8 +141,8 @@ affiche un résumé et indique si le pipeline serait rouge ou vert.
 
 ## Limites
 
-- L'analyse statique ne voit pas les failles de logique : **VULN-02** (IDOR),
-  **VULN-03** (`/debug`) et **VULN-07** (mass assignment) ne sont pas détectées
+- L'analyse statique ne voit pas les failles de logique : **VULN-02** (IDOR) et
+  **VULN-03** (`/debug`) ne sont pas détectées
   par ces outils → c'est le rôle du **DAST (OWASP ZAP, Personne 3)**.
 - Les règles personnalisées ciblent les motifs de ce projet ; elles complètent
   mais ne remplacent pas une revue de code.

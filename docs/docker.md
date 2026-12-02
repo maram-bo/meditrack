@@ -78,7 +78,7 @@ docker ps
 
 La conteneurisation Docker sécurise l'infrastructure d'exécution, mais ne
 corrige PAS les vulnérabilités applicatives documentées dans
-`docs/vulnerabilites.md` (VULN-01 à VULN-07). Ces failles restent
+`docs/vulnerabilites.md` (VULN-01 à VULN-06). Ces failles restent
 présentes et exploitables à l'intérieur du conteneur — c'est normal et
 volontaire à ce stade du projet, elles seront corrigées dans les étapes
 suivantes du pipeline DevSecOps.

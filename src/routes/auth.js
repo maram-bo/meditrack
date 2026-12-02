@@ -124,7 +124,7 @@ router.post('/api/auth/register', express.json(), wrap(async (req, res) => {
 
   const hash = await bcrypt.hash(password, 10);
 
-  // VULN-07 corrigée : l'inscription publique crée TOUJOURS un patient ; le champ "role" envoyé est ignoré.
+  // L'inscription publique crée TOUJOURS un patient ; le champ "role" envoyé est ignoré.
   // Les comptes médecin et secrétaire sont créés par un administrateur (/admin/users/...).
   const role = 'patient';
 
