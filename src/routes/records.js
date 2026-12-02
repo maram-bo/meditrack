@@ -7,8 +7,7 @@ const { wrap, redirectWithToast, renderError } = require('../utils');
 const router = express.Router();
 
 /**
- * VULN-02 corrigée : un dossier n'est visible que par son patient
- * ou par un médecin qui suit ce patient (rendez-vous ou médecin traitant).
+ * VULN-02 : Contrôle d'accès à un dossier (patient concerné, ou médecin qui le suit)
  */
 async function peutAcceder(user, patientId) {
   if (user.role === 'patient') return user.id === patientId;
@@ -35,10 +34,7 @@ router.get('/records/:id', requireAuth, wrap(async (req, res) => {
   const { rows } = await db.query(
     'SELECT r.*, u.nom AS patient_nom FROM medical_records r JOIN users u ON u.id = r.patient_id WHERE r.id = $1', [id]);
   if (!rows[0]) return renderError(res, 404, 'Dossier introuvable', "Ce dossier n'existe pas.");
-  // VULN-02 corrigée : vérification que l'utilisateur a le droit de voir ce dossier
-  if (!(await peutAcceder(req.user, rows[0].patient_id))) {
-    return renderError(res, 403, 'Accès refusé', "Vous n'avez pas accès à ce dossier.");
-  }
+  // VULN-02 : aucun contrôle de propriété, tout utilisateur connecté peut lire n'importe quel dossier par son identifiant
   res.render('pages/record', { title: 'Dossier médical', r: rows[0] });
 }));
 
