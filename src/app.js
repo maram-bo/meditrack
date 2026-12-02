@@ -46,7 +46,10 @@ app.get('/metrics', async (req, res) => {
   res.end(await client.register.metrics());
 });
 
-// VULN-03 corrigée : l'endpoint /debug (process.env + stack trace) a été supprimé
+// VULN-03 : endpoint de diagnostic exposé sans authentification
+app.get('/debug', (req, res) => {
+  res.json({ env: process.env, stack: new Error('debug').stack });
+});
 
 // --- Routes applicatives ---
 app.use(require('./routes/auth'));
