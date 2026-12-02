@@ -55,7 +55,7 @@ router.get('/medecin', only, wrap(async (req, res) => {
 }));
 
 // ============================================================
-// 2. Recherche de patients (VULN-01 corrigée : requête paramétrée)
+// 2. Recherche de patients (VULN-01 )
 // ============================================================
 router.get('/medecin/patients', only, wrap(async (req, res) => {
   const q = String(req.query.q || '').trim();
@@ -65,10 +65,10 @@ router.get('/medecin/patients', only, wrap(async (req, res) => {
   if (!q) {
     patients = (await db.query("SELECT id, nom, email FROM users WHERE role = 'patient' ORDER BY nom LIMIT 20")).rows;
   } else {
-    // VULN-01 corrigée : requête paramétrée, la saisie est envoyée à PostgreSQL comme une valeur ($1), jamais comme du SQL
-    const sql = "SELECT id, nom, email FROM users WHERE role = 'patient' AND nom ILIKE $1 ORDER BY nom";
+    // VULN-01 : la saisie est concaténée dans la requête SQL (injection possible)
+    const sql = "SELECT id, nom, email FROM users WHERE role = 'patient' AND nom ILIKE '%" + q + "%' ORDER BY nom";
     try {
-      patients = (await db.query(sql, ['%' + q + '%'])).rows;
+      patients = (await db.query(sql)).rows;
     } catch (e) {
       console.error('Erreur de recherche :', e.message);
       patients = [];
