@@ -44,7 +44,7 @@ router.post('/records/:id/notes', requireRole('medecin'), wrap(async (req, res) 
   if (texte.length < 3 || texte.length > 500) {
     return redirectWithToast(res, `/records/${id}`, 'La note doit contenir entre 3 et 500 caractères.', 'error');
   }
-  // VULN-02 corrigée : le médecin doit suivre le patient pour ajouter une note
+  // Contrôle conservé (la faille VULN-02 ne touche que GET /records/:id) : le médecin doit suivre le patient pour ajouter une note
   const dossier = (await db.query('SELECT patient_id FROM medical_records WHERE id = $1', [id])).rows[0];
   if (!dossier) return renderError(res, 404, 'Dossier introuvable', "Ce dossier n'existe pas.");
   if (!(await peutAcceder(req.user, dossier.patient_id))) {

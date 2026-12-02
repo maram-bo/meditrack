@@ -1,5 +1,5 @@
 // Simulation d'un service de notification (aucun appel réseau réel).
-// VULN-04 corrigée : la clé vient de l'environnement et n'est jamais écrite dans les journaux.
+// VULN-04 : la clé est écrite en dur dans src/config.js (secret dans le code source).
 const { API_KEY } = require('./config');
 
 function notifyBooking(patientNom, medecinNom, date, heure) {

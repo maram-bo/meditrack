@@ -92,7 +92,7 @@ router.get('/medecin/patients/:id', only, wrap(async (req, res) => {
   `, [id])).rows[0];
   if (!patient) return renderError(res, 404, 'Patient introuvable', "Ce patient n'existe pas.");
 
-  // VULN-02 corrigée : le médecin ne voit que les patients qu'il suit (rendez-vous ou médecin traitant)
+  // Contrôle conservé (la faille VULN-02 ne touche que GET /records/:id) : le médecin ne voit que les patients qu'il suit (rendez-vous ou médecin traitant)
   const suivi = await db.query(
     `SELECT 1 FROM appointments WHERE medecin_id = $1 AND patient_id = $2
      UNION
