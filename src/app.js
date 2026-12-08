@@ -2,7 +2,7 @@
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
-const helmet = require('helmet');
+// const helmet = require('helmet'); // VULN-08 : helmet volontairement non utilisé sur vulnerable
 const cookieParser = require('cookie-parser');
 const expressLayouts = require('express-ejs-layouts');
 const client = require('prom-client');
@@ -11,18 +11,9 @@ const { viewHelpers, renderError } = require('./utils');
 
 const app = express();
 
-// En-têtes de sécurité. script-src 'self' bloque l'onerror de l'XSS (VULN-06) ;
-// style-src autorise les styles inline des vues pour ne pas casser l'interface.
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      imgSrc: ["'self'", "data:"],
-    },
-  },
-}));
+// VULN-08 : aucun en-tête de sécurité (helmet désactivé).
+// Pas de CSP / X-Frame-Options / X-Content-Type-Options / HSTS -> XSS & clickjacking facilités.
+// Le correctif réactive helmet sur la branche main.
 
 // --- Moteur de vues EJS + layouts ---
 app.set('view engine', 'ejs');
