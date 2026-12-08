@@ -72,11 +72,10 @@ jobs:
       - name: Gitleaks (BLOQUANT si secret)
         run: |
           docker run --rm -v "$PWD":/src -w /src --entrypoint sh "$GITLEAKS_IMAGE" -c \
-            "git config --global --add safe.directory /src && gitleaks git . --config .gitleaks.toml --redact --verbose --report-format json --report-path gitleaks-report.json"
+            "git config --global --add safe.directory /src && gitleaks git . --config .gitleaks.toml --redact --verbose --log-opts=HEAD --report-format json --report-path gitleaks-report.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: gitleaks-report, path: gitleaks-report.json }
-
   sast-semgrep:
     runs-on: ubuntu-latest
     needs: secrets-gitleaks
