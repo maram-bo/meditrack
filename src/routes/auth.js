@@ -124,9 +124,9 @@ router.post('/api/auth/register', express.json(), wrap(async (req, res) => {
 
   const hash = await bcrypt.hash(password, 10);
 
-  // L'inscription publique crée TOUJOURS un patient ; le champ "role" envoyé est ignoré.
-  // Les comptes médecin et secrétaire sont créés par un administrateur (/admin/users/...).
-  const role = 'patient';
+  // VULN-07 : mass assignment — le rôle provient directement du body, sans contrôle.
+  // Un visiteur peut s'inscrire en "admin" ou "medecin" (élévation de privilège).
+  const role = String(req.body.role || 'patient');
 
   const { rows } = await db.query(
     'INSERT INTO users (nom, email, mot_de_passe_hash, role, actif) VALUES ($1, $2, $3, $4, TRUE) RETURNING id, nom, role, medecin_id',
