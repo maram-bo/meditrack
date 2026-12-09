@@ -76,6 +76,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: gitleaks-report, path: gitleaks-report.json }
+
   sast-semgrep:
     runs-on: ubuntu-latest
     needs: secrets-gitleaks
@@ -138,13 +139,25 @@ jobs:
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" \
             image --severity CRITICAL --exit-code 1 meditrack:${{ github.sha }}
 
+  iac-trivy-config:
+    runs-on: ubuntu-latest
+    needs: scan-trivy-image
+    if: ${{ always() }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy config IaC - HIGH/MEDIUM (avertissement)
+        continue-on-error: true
+        run: docker run --rm -v "$PWD":/src -w /src "$TRIVY_IMAGE" config --severity HIGH,MEDIUM --exit-code 0 k8s
+      - name: Trivy config IaC - CRITICAL (BLOQUANT)
+        run: docker run --rm -v "$PWD":/src -w /src "$TRIVY_IMAGE" config --severity CRITICAL --exit-code 1 k8s
+
   # ------------------------------- DEPLOY ------------------------------------
   # Uniquement sur main et uniquement si TOUS les contrôles bloquants sont verts.
   # (deploy n'a PAS de `if: always()` : il reste sauté dès qu'un contrôle échoue.)
   deploy:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    needs: [build, smoke-test, secrets-gitleaks, sast-semgrep, sca-npm-audit, sca-trivy-fs, scan-trivy-image]
+    needs: [build, smoke-test, secrets-gitleaks, sast-semgrep, sca-npm-audit, sca-trivy-fs, scan-trivy-image, iac-trivy-config]
     steps:
       - uses: actions/download-artifact@v4
         with: { name: image }
