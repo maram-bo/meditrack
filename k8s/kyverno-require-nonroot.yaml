@@ -1,0 +1,27 @@
+# Contrôle d'admission Kyverno — durcissement obligatoire (exigence 4.5).
+# Format ValidatingPolicy (CEL), requis depuis Kyverno v1.20 (les ClusterPolicy
+# legacy ne sont plus exécutées).
+# Refuse tout pod du namespace meditrack qui ne définit pas runAsNonRoot: true.
+# La Pod Security "baseline" autorise root ; ce refus vient donc bien de Kyverno.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-run-as-non-root
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: meditrack
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        has(object.spec.securityContext) &&
+        has(object.spec.securityContext.runAsNonRoot) &&
+        object.spec.securityContext.runAsNonRoot
+      message: "Refuse par Kyverno : le pod doit definir spec.securityContext.runAsNonRoot = true (durcissement obligatoire)."
