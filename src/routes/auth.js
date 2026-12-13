@@ -6,6 +6,7 @@ const db      = require('../db');
 const { JWT_SECRET } = require('../config');
 const { requireAuth } = require('../middleware/auth');
 const { wrap, redirectWithToast } = require('../utils');
+const { logEvent, hashEmail } = require('../log');
 
 const router = express.Router();
 const PUBLIC = { layout: 'layouts/public' };
@@ -81,17 +82,17 @@ router.post('/api/auth/login', express.json(), wrap(async (req, res) => {
   const ok = u && (await bcrypt.compare(password, u.mot_de_passe_hash));
 
   if (!ok) {
-    console.log(JSON.stringify({ event: 'login_failed', email, ts: new Date().toISOString() }));
+    logEvent(req, 'login_failed', { emailHash: hashEmail(email) });
     return res.status(401).json({ error: 'E-mail ou mot de passe incorrect.' });
   }
 
   if (u.actif === false) {
-    console.log(JSON.stringify({ event: 'login_disabled_account', userId: u.id, ts: new Date().toISOString() }));
+    logEvent(req, 'login_disabled_account', { userId: u.id });
     return res.status(403).json({ error: 'Ce compte a été désactivé par un administrateur.' });
   }
 
   startSession(res, u);
-  console.log(JSON.stringify({ event: 'login_success', userId: u.id, role: u.role, ts: new Date().toISOString() }));
+  logEvent(req, 'login_success', { userId: u.id, role: u.role });
   return res.json({ ok: true, role: u.role });
 }));
 
@@ -134,7 +135,7 @@ router.post('/api/auth/register', express.json(), wrap(async (req, res) => {
   );
 
   startSession(res, rows[0]);
-  console.log(JSON.stringify({ event: 'register_success', userId: rows[0].id, role: rows[0].role, ts: new Date().toISOString() }));
+  logEvent(req, 'register_success', { userId: rows[0].id, role: rows[0].role });
   return res.status(201).json({ ok: true, role: rows[0].role });
 }));
 
