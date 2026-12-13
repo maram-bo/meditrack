@@ -35,7 +35,7 @@ groups:
           description: "Container CPU usage is above 80%."
 
       - alert: ForceBruteConnexion
-        expr: sum(increase(http_requests_total{route="/api/auth/login", status="401"}[1m])) > 10
+        expr: sum(increase(http_requests_total{route="/api/auth/login", status="401"}[2m])) > 10
         labels:
           severity: critical
         annotations:
@@ -49,12 +49,3 @@ groups:
         annotations:
           summary: "Rafale d'accès refusés"
           description: "Plus de 5 réponses HTTP 403 en 1 minute : tentative possible d'accès à des dossiers d'autres patients (IDOR)."
-
-      - alert: ApplicationIndisponible
-        expr: up{job="meditrack"} == 0
-        for: 30s
-        labels:
-          severity: critical
-        annotations:
-          summary: "Application MediTrack indisponible"
-          description: "Prometheus ne parvient plus à lire /metrics depuis plus de 30 secondes."

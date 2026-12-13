@@ -6,6 +6,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const expressLayouts = require('express-ejs-layouts');
 const client = require('prom-client');
+const crypto = require('crypto');
 const { loadUser } = require('./middleware/auth');
 const { viewHelpers, renderError } = require('./utils');
 
@@ -21,6 +22,13 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(expressLayouts);
 app.set('layout', 'layouts/main'); // layout par défaut (application connectée)
 Object.assign(app.locals, viewHelpers); // fonctions disponibles dans toutes les vues
+
+// --- Identifiant de corrélation par requête (traçabilité de bout en bout) ---
+app.use((req, res, next) => {
+  req.correlationId = req.get('x-request-id') || crypto.randomUUID();
+  res.setHeader('X-Request-Id', req.correlationId);
+  next();
+});
 
 // --- Métriques Prometheus ---
 client.collectDefaultMetrics();
