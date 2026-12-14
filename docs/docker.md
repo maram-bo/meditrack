@@ -14,7 +14,7 @@ Alpine Linux est une distribution minimale (quelques Mo au lieu de
 plusieurs centaines de Mo pour une image Debian/Ubuntu classique).
 Moins de paquets système installés = moins de CVE potentielles = surface
 d'attaque réduite. C'est directement vérifiable par le scan Trivy
-(Personne 2) : une image alpine remonte généralement beaucoup moins de
+(Maram Bouchoucha) : une image alpine remonte généralement beaucoup moins de
 vulnérabilités qu'une image complète.
 
 ### Multi-stage build

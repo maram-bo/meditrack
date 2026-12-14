@@ -5,6 +5,18 @@ Application web de prise de rendez-vous médicaux et de dossiers patients, cré�
 
 **Stack :** Node.js 18+ · Express · PostgreSQL (`pg`) · EJS (layouts/partials) · JWT en cookie + bcrypt · CSS écrit à la main (aucun CDN, aucun script/style inline).
 
+## Équipe et rôles
+
+| Rôle       | Membre | Périmètre |
+|------------|--------|-----------|
+| Personne 1 | Iyed Nouira | Conteneurisation (Docker, durcissement de l'image) |
+| Personne 2 | Maram Bouchoucha | Pipeline CI/CD + sécurité statique (SAST / SCA / Secrets / IaC) |
+| Personne 3 | Mohamed Aziz Naffeti | Déploiement Kubernetes + tests dynamiques (DAST / ZAP) |
+| Personne 4 | Roua Madhbouh | Observabilité & supervision (Prometheus / Grafana / Alertmanager) |
+
+TEK-UP University, ING-5-SSIR-S-C.
+
+
 ## Prérequis
 Node.js ≥ 18, npm, PostgreSQL ≥ 13 (avec `psql`).
 
