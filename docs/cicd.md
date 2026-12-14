@@ -13,7 +13,6 @@ détectées dès le commit, pas en production).
 
 | Fichier | Rôle |
 |---|---|
-| `.gitlab-ci.yml` | Pipeline GitLab CI/CD : build → test → scan → deploy |
 | `.github/workflows/devsecops.yml` | Même pipeline pour GitHub Actions (le dépôt de l'équipe est sur GitHub) |
 | `.semgrep/meditrack-rules.yml` | Règles SAST Semgrep propres au projet (VULN-01, VULN-06) |
 | `.gitleaks.toml` | Configuration Gitleaks : règles par défaut + règles projet (VULN-04) |
