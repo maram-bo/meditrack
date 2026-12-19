@@ -31,3 +31,12 @@ description = "Mot de passe en clair dans une URL de connexion PostgreSQL"
 regex = '''postgres(?:ql)?://[^:\s]+:([^@\s]{6,})@'''
 secretGroup = 1
 keywords = ["postgres://", "postgresql://"]
+
+# Allowlist : faux secret d'exemple de la demo de rotation (docs/rotation-secret.md).
+# Deja present dans l'historique du commit -> modifier le fichier ne suffit pas.
+# On exempte uniquement cette chaine fictive precise ; le reste du scan reste strict.
+[allowlist]
+description = "Faux secret d'exemple de la demo de rotation"
+regexes = [
+  '''sk_live_FAKEabcdef\w*''',
+]
