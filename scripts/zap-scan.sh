@@ -46,3 +46,5 @@ else
   echo; echo "Le rapport n'a pas été créé : envoyez les dernières lignes ci-dessus."; exit 1
 fi
 echo "Rapport : reports/zap/zap-$PHASE.html"
+
+#vers fin

@@ -36,3 +36,5 @@ kubectl get pods,svc,networkpolicy -n meditrack
 echo
 echo "Accès depuis le navigateur (garder ce terminal ouvert) :"
 echo "   kubectl port-forward svc/meditrack-app 3000:3000 -n meditrack"
+
+#vers fin
