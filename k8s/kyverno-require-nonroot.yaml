@@ -25,3 +25,4 @@ spec:
         has(object.spec.securityContext.runAsNonRoot) &&
         object.spec.securityContext.runAsNonRoot
       message: "Refuse par Kyverno : le pod doit definir spec.securityContext.runAsNonRoot = true (durcissement obligatoire)."
+#vers fin
